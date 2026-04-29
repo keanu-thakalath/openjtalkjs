@@ -1,0 +1,9 @@
+[submodule "vendor/open_jtalk"]
+	path = vendor/open_jtalk
+	url = https://github.com/r9y9/open_jtalk.git
+[submodule "vendor/hts_engine_API"]
+	path = vendor/hts_engine_API
+	url = https://github.com/r9y9/hts_engine_API.git
+[submodule "vendor/pyopenjtalk"]
+	path = vendor/pyopenjtalk
+	url = https://github.com/r9y9/pyopenjtalk.git

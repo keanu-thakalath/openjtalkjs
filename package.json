@@ -1,0 +1,65 @@
+{
+  "name": "openjtalkjs",
+  "version": "0.1.0",
+  "description": "Node.js TypeScript bindings for Open JTalk (pyopenjtalk-style API)",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "openjtalkjs-demo": "./bin/openjtalkjs-demo.mjs",
+    "openjtalkjs-g2p-demo": "./bin/openjtalkjs-g2p-demo.mjs",
+    "openjtalkjs-labels-demo": "./bin/openjtalkjs-labels-demo.mjs",
+    "openjtalkjs-synth-demo": "./bin/openjtalkjs-synth-demo.mjs",
+    "openjtalkjs-all-apis-demo": "./bin/openjtalkjs-all-apis-demo.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "native",
+    "assets",
+    "vendor/open_jtalk",
+    "vendor/hts_engine_API",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare:vendor": "node scripts/prepare-vendor.mjs",
+    "build": "npm run build:native && npm run build:ts",
+    "build:native": "npm run prepare:vendor && node-gyp rebuild",
+    "build:ts": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "demo": "npm run build:ts && node ./bin/openjtalkjs-demo.mjs",
+    "demo:g2p": "npm run build:ts && node ./bin/openjtalkjs-g2p-demo.mjs",
+    "demo:labels": "npm run build:ts && node ./bin/openjtalkjs-labels-demo.mjs",
+    "demo:synth": "npm run build:ts && node ./bin/openjtalkjs-synth-demo.mjs",
+    "demo:all": "npm run build:ts && node ./bin/openjtalkjs-all-apis-demo.mjs",
+    "test": "vitest run",
+    "test:parity": "vitest run test/parity.test.ts",
+    "parity:venv": "python3.12 -m venv .venv312",
+    "parity:install": ".venv312/bin/python -m pip install --upgrade pip setuptools wheel && .venv312/bin/python -m pip install -r scripts/python/requirements-parity.txt",
+    "parity:generate": ".venv312/bin/python scripts/python/generate_parity_fixtures.py",
+    "parity:check": ".venv312/bin/python scripts/python/check_parity.py",
+    "postinstall": "node scripts/postinstall.mjs"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.1.0",
+    "node-gyp-build": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "node-gyp": "^11.2.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.3"
+  }
+}

@@ -1,0 +1,17 @@
+# Node / TS
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Python envs / caches
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+
+# Local generated audio/demo outputs
+*.wav
+
+# OS / editor
+.DS_Store
