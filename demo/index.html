@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openjtalkjs browser demo</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>openjtalkjs browser demo</h1>
+      <p id="status">Idle</p>
+      <textarea id="text" rows="3">こんにちは、ブラウザで音声合成します。</textarea>
+      <div>
+        <button id="init">Initialize</button>
+        <button id="run">Synthesize</button>
+      </div>
+      <h2>G2P</h2>
+      <pre id="g2p"></pre>
+      <h2>Labels</h2>
+      <pre id="labels"></pre>
+      <h2>Audio</h2>
+      <audio id="audio" controls></audio>
+    </main>
+  </body>
+</html>

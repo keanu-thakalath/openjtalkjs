@@ -17,8 +17,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
     }
   },
   "files": [
@@ -37,19 +42,23 @@
     "prepare:vendor": "node scripts/prepare-vendor.mjs",
     "build": "npm run build:native && npm run build:ts",
     "build:native": "npm run prepare:vendor && node-gyp rebuild",
-    "build:ts": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "build:wasm": "npm run patch:vendor:wasm && node scripts/build-wasm.mjs",
+    "build:ts": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/browser.ts src/browser/worker.ts --format esm --dts --out-dir dist --splitting && node scripts/copy-wasm-artifacts.mjs",
     "demo": "npm run build:ts && node ./bin/openjtalkjs-demo.mjs",
     "demo:g2p": "npm run build:ts && node ./bin/openjtalkjs-g2p-demo.mjs",
     "demo:labels": "npm run build:ts && node ./bin/openjtalkjs-labels-demo.mjs",
     "demo:synth": "npm run build:ts && node ./bin/openjtalkjs-synth-demo.mjs",
     "demo:all": "npm run build:ts && node ./bin/openjtalkjs-all-apis-demo.mjs",
+    "demo:browser": "npm --prefix demo run dev",
     "test": "vitest run",
     "test:parity": "vitest run test/parity.test.ts",
     "parity:venv": "python3.12 -m venv .venv312",
     "parity:install": ".venv312/bin/python -m pip install --upgrade pip setuptools wheel && .venv312/bin/python -m pip install -r scripts/python/requirements-parity.txt",
     "parity:generate": ".venv312/bin/python scripts/python/generate_parity_fixtures.py",
     "parity:check": ".venv312/bin/python scripts/python/check_parity.py",
-    "postinstall": "node scripts/postinstall.mjs"
+    "postinstall": "node scripts/postinstall.mjs",
+    "patch:vendor:wasm": "node scripts/patch-vendor-wasm.mjs",
+    "build:browser": "npm run build:wasm && npm run build:ts && npm --prefix demo install && npm --prefix demo run build"
   },
   "dependencies": {
     "node-addon-api": "^8.1.0",
