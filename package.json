@@ -12,6 +12,7 @@
     "openjtalkjs-g2p-demo": "./bin/openjtalkjs-g2p-demo.mjs",
     "openjtalkjs-labels-demo": "./bin/openjtalkjs-labels-demo.mjs",
     "openjtalkjs-synth-demo": "./bin/openjtalkjs-synth-demo.mjs",
+    "openjtalkjs-frontend-demo": "./bin/openjtalkjs-frontend-demo.mjs",
     "openjtalkjs-all-apis-demo": "./bin/openjtalkjs-all-apis-demo.mjs"
   },
   "exports": {
@@ -48,6 +49,7 @@
     "demo:g2p": "npm run build:ts && node ./bin/openjtalkjs-g2p-demo.mjs",
     "demo:labels": "npm run build:ts && node ./bin/openjtalkjs-labels-demo.mjs",
     "demo:synth": "npm run build:ts && node ./bin/openjtalkjs-synth-demo.mjs",
+    "demo:frontend": "npm run build:ts && node ./bin/openjtalkjs-frontend-demo.mjs",
     "demo:all": "npm run build:ts && node ./bin/openjtalkjs-all-apis-demo.mjs",
     "demo:browser": "npm --prefix demo run dev",
     "test": "vitest run",

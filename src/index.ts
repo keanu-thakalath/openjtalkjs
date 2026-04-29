@@ -4,6 +4,7 @@ import { native } from "./native.js";
 import type {
   ExtractFullContextOptions,
   G2POptions,
+  NJDNode,
   OpenJTalkConfig,
   SynthesisOptions,
   SynthesisResult,
@@ -79,6 +80,16 @@ export async function synthesizeAsync(text: string, options: SynthesisOptions = 
   ensureConfigured();
   const result = await native.synthesizeAsync(text, JSON.stringify(options));
   return { pcm: new Float32Array(result.pcm), sampleRate: result.sampleRate };
+}
+
+export function runFrontend(text: string): NJDNode[] {
+  ensureConfigured();
+  return native.runFrontendSync(text);
+}
+
+export async function runFrontendAsync(text: string): Promise<NJDNode[]> {
+  ensureConfigured();
+  return native.runFrontendAsync(text);
 }
 
 export * from "./types.js";

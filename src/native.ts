@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import type { NJDNode } from "./types.js";
 
 const require = createRequire(path.join(process.cwd(), "package.json"));
 
@@ -29,4 +30,6 @@ export const native = require(findBinaryPath()) as {
   extractFullContextAsync: (text: string, runMecab: boolean) => Promise<string[]>;
   synthesizeSync: (text: string, optionsJson: string) => { pcm: number[]; sampleRate: number };
   synthesizeAsync: (text: string, optionsJson: string) => Promise<{ pcm: number[]; sampleRate: number }>;
+  runFrontendSync: (text: string) => NJDNode[];
+  runFrontendAsync: (text: string) => Promise<NJDNode[]>;
 };

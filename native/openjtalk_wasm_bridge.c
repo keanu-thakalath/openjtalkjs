@@ -212,6 +212,48 @@ OJT_EXPORT int ojt_extract_full_context(const char *text, char *out, int out_len
   return written;
 }
 
+OJT_EXPORT int ojt_run_frontend(const char *text, char *out, int out_len) {
+  NJDNode *node;
+  int written = 0;
+
+  if (!g_ctx.initialized || !text || !out || out_len <= 0) return -1;
+  out[0] = '\0';
+
+  if (run_frontend(text) != 0) return -1;
+
+  for (node = g_ctx.njd.head; node != NULL; node = node->next) {
+    const char *str        = NJDNode_get_string(node)     ? NJDNode_get_string(node)     : "";
+    const char *pos        = NJDNode_get_pos(node)        ? NJDNode_get_pos(node)        : "";
+    const char *pg1        = NJDNode_get_pos_group1(node) ? NJDNode_get_pos_group1(node) : "";
+    const char *pg2        = NJDNode_get_pos_group2(node) ? NJDNode_get_pos_group2(node) : "";
+    const char *pg3        = NJDNode_get_pos_group3(node) ? NJDNode_get_pos_group3(node) : "";
+    const char *ctype      = NJDNode_get_ctype(node)      ? NJDNode_get_ctype(node)      : "";
+    const char *cform      = NJDNode_get_cform(node)      ? NJDNode_get_cform(node)      : "";
+    const char *orig       = NJDNode_get_orig(node)       ? NJDNode_get_orig(node)       : "";
+    const char *read       = NJDNode_get_read(node)       ? NJDNode_get_read(node)       : "";
+    const char *pron       = NJDNode_get_pron(node)       ? NJDNode_get_pron(node)       : "";
+    const char *chain_rule = NJDNode_get_chain_rule(node) ? NJDNode_get_chain_rule(node) : "";
+    int acc        = NJDNode_get_acc(node);
+    int mora_size  = NJDNode_get_mora_size(node);
+    int chain_flag = NJDNode_get_chain_flag(node);
+    char buf[4096];
+    int n = snprintf(buf, sizeof(buf),
+      "{\"string\":\"%s\",\"pos\":\"%s\",\"pos_group1\":\"%s\",\"pos_group2\":\"%s\","
+      "\"pos_group3\":\"%s\",\"ctype\":\"%s\",\"cform\":\"%s\",\"orig\":\"%s\","
+      "\"read\":\"%s\",\"pron\":\"%s\",\"acc\":%d,\"mora_size\":%d,"
+      "\"chain_rule\":\"%s\",\"chain_flag\":%d}\n",
+      str, pos, pg1, pg2, pg3, ctype, cform, orig, read, pron,
+      acc, mora_size, chain_rule, chain_flag);
+    if (n <= 0 || written + n >= out_len) { clear_frontend(); return -1; }
+    memcpy(out + written, buf, (size_t)n);
+    written += n;
+  }
+
+  out[written] = '\0';
+  clear_frontend();
+  return written;
+}
+
 OJT_EXPORT int ojt_synthesize(const char *text, const char *options_json, float *out_pcm, int out_len, int *sample_rate) {
   int n;
   int i;

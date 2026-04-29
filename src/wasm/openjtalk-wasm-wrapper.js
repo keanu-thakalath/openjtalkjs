@@ -37,6 +37,7 @@ export async function createOpenJTalkModule(moduleArg = {}) {
   const ojtG2p = core.cwrap("ojt_g2p", "number", ["string", "number", "number", "number"]);
   const ojtExtract = core.cwrap("ojt_extract_full_context", "number", ["string", "number", "number"]);
   const ojtSynthesize = core.cwrap("ojt_synthesize", "number", ["string", "string", "number", "number", "number"]);
+  const ojtRunFrontend = core.cwrap("ojt_run_frontend", "number", ["string", "number", "number"]);
 
   return {
     async configure(dicUrl, voiceUrl) {
@@ -101,6 +102,18 @@ export async function createOpenJTalkModule(moduleArg = {}) {
       } finally {
         core._free(pcmPtr);
         core._free(ratePtr);
+      }
+    },
+
+    runFrontend(text) {
+      const cap = Math.max(32768, text.length * 512);
+      const outPtr = core._malloc(cap);
+      try {
+        const rc = ojtRunFrontend(text, outPtr, cap);
+        ensureOk(rc, "run_frontend");
+        return core.UTF8ToString(outPtr).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+      } finally {
+        core._free(outPtr);
       }
     },
   };

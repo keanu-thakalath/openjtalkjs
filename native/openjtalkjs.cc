@@ -299,6 +299,56 @@ Napi::Value SynthesizeAsync(const Napi::CallbackInfo& info) {
   return deferred.Promise();
 }
 
+Napi::Value RunFrontendSync(const Napi::CallbackInfo& info) {
+  Napi::Env env = info.Env();
+  if (info.Length() < 1 || !info[0].IsString()) {
+    Napi::TypeError::New(env, "runFrontendSync(text) requires (string)").ThrowAsJavaScriptException();
+    return env.Null();
+  }
+
+  std::lock_guard<std::mutex> lk(g_mu);
+  EnsureInitialized(env);
+  if (env.IsExceptionPending()) return env.Null();
+
+  const std::string text = info[0].As<Napi::String>().Utf8Value();
+  RunFrontend(text);
+
+  auto safe = [](const char* s) -> const char* { return s ? s : ""; };
+
+  Napi::Array out = Napi::Array::New(env);
+  uint32_t idx = 0;
+  for (NJDNode* node = g_ctx.njd.head; node != nullptr; node = node->next) {
+    Napi::Object obj = Napi::Object::New(env);
+    obj.Set("string",     Napi::String::New(env, safe(NJDNode_get_string(node))));
+    obj.Set("pos",        Napi::String::New(env, safe(NJDNode_get_pos(node))));
+    obj.Set("pos_group1", Napi::String::New(env, safe(NJDNode_get_pos_group1(node))));
+    obj.Set("pos_group2", Napi::String::New(env, safe(NJDNode_get_pos_group2(node))));
+    obj.Set("pos_group3", Napi::String::New(env, safe(NJDNode_get_pos_group3(node))));
+    obj.Set("ctype",      Napi::String::New(env, safe(NJDNode_get_ctype(node))));
+    obj.Set("cform",      Napi::String::New(env, safe(NJDNode_get_cform(node))));
+    obj.Set("orig",       Napi::String::New(env, safe(NJDNode_get_orig(node))));
+    obj.Set("read",       Napi::String::New(env, safe(NJDNode_get_read(node))));
+    obj.Set("pron",       Napi::String::New(env, safe(NJDNode_get_pron(node))));
+    obj.Set("acc",        Napi::Number::New(env, NJDNode_get_acc(node)));
+    obj.Set("mora_size",  Napi::Number::New(env, NJDNode_get_mora_size(node)));
+    obj.Set("chain_rule", Napi::String::New(env, safe(NJDNode_get_chain_rule(node))));
+    obj.Set("chain_flag", Napi::Number::New(env, NJDNode_get_chain_flag(node)));
+    out.Set(idx++, obj);
+  }
+
+  ClearFrontend();
+  return out;
+}
+
+Napi::Value RunFrontendAsync(const Napi::CallbackInfo& info) {
+  Napi::Env env = info.Env();
+  auto deferred = Napi::Promise::Deferred::New(env);
+  Napi::Value val = RunFrontendSync(info);
+  if (env.IsExceptionPending()) return env.Null();
+  deferred.Resolve(val);
+  return deferred.Promise();
+}
+
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
   exports.Set("configure", Napi::Function::New(env, Configure));
   exports.Set("g2pSync", Napi::Function::New(env, G2PSync));
@@ -307,6 +357,8 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
   exports.Set("extractFullContextAsync", Napi::Function::New(env, ExtractFullContextAsync));
   exports.Set("synthesizeSync", Napi::Function::New(env, SynthesizeSync));
   exports.Set("synthesizeAsync", Napi::Function::New(env, SynthesizeAsync));
+  exports.Set("runFrontendSync", Napi::Function::New(env, RunFrontendSync));
+  exports.Set("runFrontendAsync", Napi::Function::New(env, RunFrontendAsync));
   return exports;
 }
 }  // namespace

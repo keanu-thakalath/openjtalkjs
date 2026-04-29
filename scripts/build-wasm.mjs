@@ -84,7 +84,7 @@ const args = [
   "-sEXPORT_NAME=createOpenJTalkModule",
   "-sENVIRONMENT=web,worker",
   "-sALLOW_MEMORY_GROWTH=1",
-  "-sEXPORTED_FUNCTIONS=['_ojt_configure','_ojt_g2p','_ojt_extract_full_context','_ojt_synthesize','_malloc','_free']",
+  "-sEXPORTED_FUNCTIONS=['_ojt_configure','_ojt_g2p','_ojt_extract_full_context','_ojt_synthesize','_ojt_run_frontend','_malloc','_free']",
   "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','UTF8ToString','stringToUTF8','lengthBytesUTF8','HEAPU8','HEAP32','HEAPF32','FS']",
   "-DHAVE_CONFIG_H",
   "-DDIC_VERSION=102",

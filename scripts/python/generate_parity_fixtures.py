@@ -29,6 +29,7 @@ for s in sentences:
     g2p_phone = pyopenjtalk.g2p(s, kana=False)
     g2p_kana = pyopenjtalk.g2p(s, kana=True)
     labels = pyopenjtalk.extract_fullcontext(s)
+    frontend = pyopenjtalk.run_frontend(s)
     wav, sr = pyopenjtalk.tts(s)
     wav = np.asarray(wav, dtype=np.float64)
     items.append(
@@ -37,6 +38,7 @@ for s in sentences:
             "g2pPhone": g2p_phone,
             "g2pKana": g2p_kana,
             "labels": labels,
+            "frontend": frontend,
             "synthesis": {
                 "sampleRate": int(sr),
                 "numSamples": int(len(wav)),

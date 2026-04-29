@@ -2,12 +2,14 @@ import {
   configure,
   g2pAsync,
   extractFullContextAsync,
+  runFrontendAsync,
   synthesizeAsync,
 } from "openjtalkjs";
 
 const statusEl = document.getElementById("status");
 const textEl = document.getElementById("text");
 const g2pEl = document.getElementById("g2p");
+const frontendTbody = document.querySelector("#frontend tbody");
 const labelsEl = document.getElementById("labels");
 const audioEl = document.getElementById("audio");
 
@@ -63,13 +65,23 @@ async function init() {
 async function run() {
   const text = textEl.value.trim();
   if (!text) return;
-  setStatus("Running g2p...");
-  const [g2pText, labels, synth] = await Promise.all([
+  setStatus("Running...");
+  const [g2pText, nodes, labels, synth] = await Promise.all([
     g2pAsync(text, { kana: false }),
+    runFrontendAsync(text),
     extractFullContextAsync(text),
     synthesizeAsync(text),
   ]);
   g2pEl.textContent = g2pText;
+
+  frontendTbody.innerHTML = nodes
+    .map(
+      (n) =>
+        `<tr><td>${n.string}</td><td>${n.read}</td><td>${n.pron}</td>` +
+        `<td>${n.pos}</td><td>${n.acc}</td><td>${n.mora_size}</td><td>${n.chain_flag}</td></tr>`,
+    )
+    .join("");
+
   labelsEl.textContent = labels.slice(0, 8).join("\n");
 
   const wav = pcmFloat32ToWavBuffer(synth.pcm, synth.sampleRate);

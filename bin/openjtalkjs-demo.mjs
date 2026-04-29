@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { configure, extractFullContext, g2p, synthesize } from "../dist/index.js";
+import { configure, extractFullContext, g2p, runFrontend, synthesize } from "../dist/index.js";
 
 function usage() {
   console.log("Usage: openjtalkjs-demo [text] [output.wav]");
@@ -52,6 +52,7 @@ configure({
 const phone = g2p(text, { kana: false });
 const kana = g2p(text, { kana: true });
 const labels = extractFullContext(text);
+const nodes = runFrontend(text);
 const wav = synthesize(text);
 
 writeWavPcm16Mono(wav.pcm, wav.sampleRate, wavOut);
@@ -60,6 +61,10 @@ console.log(`Text: ${text}`);
 console.log(`G2P (phone): ${phone}`);
 console.log(`G2P (kana): ${kana}`);
 console.log(`Labels: ${labels.length}`);
+console.log(`Pitch accent (${nodes.length} words):`);
+for (const n of nodes) {
+  console.log(`  ${n.string}  pron=${n.pron}  acc=${n.acc}  mora=${n.mora_size}`);
+}
 console.log(`Sample rate: ${wav.sampleRate}`);
 console.log(`Samples: ${wav.pcm.length}`);
 console.log(`Wrote WAV: ${wavOut}`);

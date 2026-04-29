@@ -57,5 +57,5 @@ This validates wasm generation, TS/browser packaging, and demo production build.
 
 ## Known Limitations
 
-- Browser runtime currently supports async APIs only (`g2pAsync`, `extractFullContextAsync`, `synthesizeAsync`).
+- Browser runtime supports async APIs only (`g2pAsync`, `runFrontendAsync`, `extractFullContextAsync`, `synthesizeAsync`). Calling the sync variants throws an error.
 - Vendor compatibility patch is currently applied in-repo for wasm builds.

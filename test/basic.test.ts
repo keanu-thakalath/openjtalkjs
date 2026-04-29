@@ -5,6 +5,8 @@ import {
   extractFullContextAsync,
   g2p,
   g2pAsync,
+  runFrontend,
+  runFrontendAsync,
   synthesize,
   synthesizeAsync,
 } from "../src/index.js";
@@ -39,5 +41,28 @@ describe("openjtalkjs API", () => {
       voicePath: "assets/voice.htsvoice",
     });
     expect(true).toBe(true);
+  });
+
+  it("runs frontend sync/async", async () => {
+    const sync = runFrontend("こんにちは");
+    const asyncVal = await runFrontendAsync("こんにちは");
+    expect(sync.length).toBeGreaterThan(0);
+    expect(asyncVal.length).toBe(sync.length);
+    const node = sync[0];
+    expect(typeof node.string).toBe("string");
+    expect(typeof node.pos).toBe("string");
+    expect(typeof node.acc).toBe("number");
+    expect(typeof node.mora_size).toBe("number");
+    expect(typeof node.chain_flag).toBe("number");
+  });
+
+  it("runFrontend returns expected fields for こんにちは", () => {
+    const nodes = runFrontend("こんにちは");
+    expect(nodes).toHaveLength(1);
+    const [n] = nodes;
+    expect(n.string).toBe("こんにちは");
+    expect(n.pron).toBe("コンニチワ");
+    expect(n.acc).toBe(0);
+    expect(n.mora_size).toBe(5);
   });
 });

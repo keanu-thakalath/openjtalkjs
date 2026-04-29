@@ -6,6 +6,7 @@ const text = process.argv[2] ?? "プリプリに脂の乗った寒ブリのお�
 for (const script of [
   "./bin/openjtalkjs-g2p-demo.mjs",
   "./bin/openjtalkjs-labels-demo.mjs",
+  "./bin/openjtalkjs-frontend-demo.mjs",
   "./bin/openjtalkjs-synth-demo.mjs",
 ]) {
   console.log(`\n=== ${script} ===`);

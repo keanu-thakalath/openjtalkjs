@@ -1,10 +1,11 @@
-import { configureBrowser, extractFullContextBrowser, g2pBrowser, synthesizeBrowser } from "./wasm-runtime.js";
+import { configureBrowser, extractFullContextBrowser, g2pBrowser, runFrontendBrowser, synthesizeBrowser } from "./wasm-runtime.js";
+import type { NJDNode } from "../types.js";
 import type { WorkerRequest, WorkerResponse } from "./worker-types.js";
 
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const request = event.data;
   try {
-    let result: void | string | string[] | { pcm: Float32Array; sampleRate: number };
+    let result: void | string | string[] | { pcm: Float32Array; sampleRate: number } | NJDNode[];
     if (request.method === "configure") {
       await configureBrowser(request.args[0]);
       result = undefined;
@@ -12,6 +13,8 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       result = await g2pBrowser(request.args[0], request.args[1]);
     } else if (request.method === "extractFullContext") {
       result = await extractFullContextBrowser(request.args[0], request.args[1]);
+    } else if (request.method === "runFrontend") {
+      result = await runFrontendBrowser(request.args[0]);
     } else {
       result = await synthesizeBrowser(request.args[0], request.args[1]);
     }

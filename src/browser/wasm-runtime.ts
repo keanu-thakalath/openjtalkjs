@@ -1,4 +1,4 @@
-import type { ExtractFullContextOptions, G2POptions, SynthesisOptions, SynthesisResult } from "../types.js";
+import type { ExtractFullContextOptions, G2POptions, NJDNode, SynthesisOptions, SynthesisResult } from "../types.js";
 import type { BrowserConfigure } from "./worker-types.js";
 
 interface OpenJTalkWasmModule {
@@ -6,6 +6,7 @@ interface OpenJTalkWasmModule {
   g2p: (text: string, kana: boolean) => string;
   extractFullContext: (text: string, runMecab: boolean) => string[];
   synthesize: (text: string, optionsJson: string) => { pcm: number[]; sampleRate: number };
+  runFrontend: (text: string) => NJDNode[];
 }
 
 interface EmscriptenModuleArg {
@@ -73,4 +74,9 @@ export async function synthesizeBrowser(text: string, options: SynthesisOptions 
   const mod = await ensureConfigured();
   const result = mod.synthesize(text, JSON.stringify(options));
   return { pcm: new Float32Array(result.pcm), sampleRate: result.sampleRate };
+}
+
+export async function runFrontendBrowser(text: string): Promise<NJDNode[]> {
+  const mod = await ensureConfigured();
+  return mod.runFrontend(text);
 }

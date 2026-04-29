@@ -1,6 +1,7 @@
 import type {
   ExtractFullContextOptions,
   G2POptions,
+  NJDNode,
   SynthesisOptions,
   SynthesisResult,
 } from "./types.js";
@@ -93,6 +94,15 @@ export function synthesize(text: string, options: SynthesisOptions = {}): never 
 
 export function synthesizeAsync(text: string, options: SynthesisOptions = {}): Promise<SynthesisResult> {
   return callWorker<SynthesisResult>("synthesize", [text, options]);
+}
+
+export function runFrontend(text: string): never {
+  void text;
+  throw new Error("Browser runFrontend() sync API is unavailable. Use runFrontendAsync().");
+}
+
+export function runFrontendAsync(text: string): Promise<NJDNode[]> {
+  return callWorker<NJDNode[]>("runFrontend", [text]);
 }
 
 export * from "./types.js";
