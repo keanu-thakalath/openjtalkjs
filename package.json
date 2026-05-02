@@ -71,6 +71,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "install": "npm run prepare:vendor && node-gyp rebuild",
     "prepare:vendor": "node scripts/prepare-vendor.mjs",
     "build": "npm run build:native && npm run build:ts",
     "build:native": "npm run prepare:vendor && node-gyp rebuild",
