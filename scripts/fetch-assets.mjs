@@ -37,6 +37,24 @@ async function download(url, outPath, redirects = 0) {
 
 async function ensureAssets() {
   await fs.mkdir(assetsDir, { recursive: true });
+  const hasCurrentAssets =
+    (await fs
+      .readFile(markerFile, "utf8")
+      .then((v) => v.trim() === version)
+      .catch(() => false)) &&
+    (await fs
+      .stat(path.join(dicDir, "sys.dic"))
+      .then((s) => s.size > 0)
+      .catch(() => false)) &&
+    (await fs
+      .stat(voiceFile)
+      .then((s) => s.size > 0)
+      .catch(() => false));
+
+  if (hasCurrentAssets) {
+    console.log("openjtalkjs: assets already prepared");
+    return;
+  }
 
   const tgz = path.join(assetsDir, "dic.tar.gz");
   await download(dictUrl, tgz);

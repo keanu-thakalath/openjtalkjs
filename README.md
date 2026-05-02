@@ -22,6 +22,8 @@ npm run build
 npm test
 ```
 
+`npm install` runs a postinstall step that downloads dictionary/voice assets into `assets/`.
+
 ## API (Node)
 
 ```ts

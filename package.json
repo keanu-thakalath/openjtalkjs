@@ -2,7 +2,25 @@
   "name": "openjtalkjs",
   "version": "0.1.0",
   "description": "Node.js TypeScript bindings for Open JTalk (pyopenjtalk-style API)",
+  "author": "Keanu Thakalath",
   "license": "BSD-3-Clause",
+  "keywords": [
+    "openjtalk",
+    "japanese",
+    "tts",
+    "text-to-speech",
+    "node-addon-api",
+    "napi",
+    "speech-synthesis"
+  ],
+  "homepage": "https://github.com/keanu-thakalath/openjtalkjs#readme",
+  "bugs": {
+    "url": "https://github.com/keanu-thakalath/openjtalkjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keanu-thakalath/openjtalkjs.git"
+  },
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -30,9 +48,22 @@
   "files": [
     "dist",
     "native",
-    "assets",
-    "vendor/open_jtalk",
-    "vendor/hts_engine_API",
+    "scripts/postinstall.mjs",
+    "scripts/fetch-assets.mjs",
+    "vendor/open_jtalk/src/jpcommon",
+    "vendor/open_jtalk/src/mecab/src",
+    "vendor/open_jtalk/src/mecab2njd",
+    "vendor/open_jtalk/src/njd",
+    "vendor/open_jtalk/src/njd2jpcommon",
+    "vendor/open_jtalk/src/njd_set_accent_phrase",
+    "vendor/open_jtalk/src/njd_set_accent_type",
+    "vendor/open_jtalk/src/njd_set_digit",
+    "vendor/open_jtalk/src/njd_set_long_vowel",
+    "vendor/open_jtalk/src/njd_set_pronunciation",
+    "vendor/open_jtalk/src/njd_set_unvoiced_vowel",
+    "vendor/open_jtalk/src/text2mecab",
+    "vendor/hts_engine_API/src/include",
+    "vendor/hts_engine_API/src/lib",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -59,6 +90,7 @@
     "parity:generate": ".venv312/bin/python scripts/python/generate_parity_fixtures.py",
     "parity:check": ".venv312/bin/python scripts/python/check_parity.py",
     "postinstall": "node scripts/postinstall.mjs",
+    "prepublishOnly": "npm run build && npm test",
     "patch:vendor:wasm": "node scripts/patch-vendor-wasm.mjs",
     "build:browser": "npm run build:wasm && npm run build:ts && npm --prefix demo install && npm --prefix demo run build"
   },
