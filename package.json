@@ -1,5 +1,5 @@
 {
-  "name": "openjtalkjs",
+  "name": "@keanu-thakalath/openjtalkjs",
   "version": "0.1.0",
   "description": "Node.js TypeScript bindings for Open JTalk (pyopenjtalk-style API)",
   "author": "Keanu Thakalath",
